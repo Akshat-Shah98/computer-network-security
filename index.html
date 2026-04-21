@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Network Security Project</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#0a0e17;--bg2:#0f1520;--card:#131a2a;--cardH:#1a2338;--bdr:#1e2d4a;--fg:#e4e8f1;--mt:#7a8ba8;--grn:#00ff88;--grnD:rgba(0,255,136,.12);--red:#ff3b5c;--redD:rgba(255,59,92,.12);--ylw:#ffb800;--ylwD:rgba(255,184,0,.12);--blu:#00b4d8;--bluD:rgba(0,180,216,.12);--pur:#a855f7;--purD:rgba(168,85,247,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--fg);line-height:1.7}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:3px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,136,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,.02) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,14,23,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr)}
+.nIn{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:54px}
+.logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.82rem;color:var(--grn);display:flex;align-items:center;gap:7px}
+.nLk{display:flex;gap:2px;list-style:none}
+.nLk a{text-decoration:none;color:var(--mt);padding:.35rem .65rem;border-radius:5px;font-size:.72rem;font-weight:500;transition:.2s;font-family:'JetBrains Mono',monospace}
+.nLk a:hover,.nLk a.on{color:var(--grn);background:var(--grnD)}
+.W{max-width:1200px;margin:0 auto;padding:0 1.5rem;position:relative;z-index:1}
+.hero{min-height:88vh;display:flex;align-items:center;padding:5rem 1.5rem 3rem}
+.heroIn{max-width:700px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border:1px solid var(--bdr);border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--grn);background:var(--grnD);margin-bottom:1.25rem}
+.badge .dot{width:5px;height:5px;border-radius:50%;background:var(--grn);animation:bl 2s infinite}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.15;margin-bottom:.8rem}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--grn),var(--blu));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:.95rem;color:var(--mt);max-width:540px;margin-bottom:1.5rem}
+.pr{display:flex;gap:1.8rem;flex-wrap:wrap}
+.pr div{text-align:center}.pr .n{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:700;color:var(--grn)}.pr .l{font-size:.68rem;color:var(--mt)}
+section{padding:3.5rem 0}
+.stg{font-family:'JetBrains Mono',monospace;font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--grn);margin-bottom:.4rem;display:flex;align-items:center;gap:5px}
+.stg::before{content:'';width:14px;height:2px;background:var(--grn)}
+.stit{font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:700;line-height:1.2;margin-bottom:.4rem}
+.sdsc{color:var(--mt);font-size:.88rem;max-width:520px;margin-bottom:2rem}
+.dv{display:flex;align-items:center;gap:.8rem;margin:3rem 0 2rem}
+.dv::before,.dv::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.dv span{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--grn);padding:4px 12px;border:1px solid var(--bdr);border-radius:50px;background:var(--grnD);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:1.3rem;transition:.3s}
+.card:hover{background:var(--cardH);border-color:rgba(0,255,136,.12)}
+.topoBox{position:relative;width:100%;height:400px;border-radius:12px;border:1px solid var(--bdr);background:var(--bg2);overflow:hidden;margin-bottom:1.25rem}
+#topoCanvas{width:100%;height:100%;display:block}
+.topoLeg{position:absolute;bottom:.6rem;right:.6rem;background:rgba(10,14,23,.9);border:1px solid var(--bdr);border-radius:7px;padding:.4rem .7rem;display:flex;gap:.7rem;font-size:.6rem;font-family:'JetBrains Mono',monospace}
+.topoLeg div{display:flex;align-items:center;gap:4px;color:var(--mt)}
+.topoLeg i{font-size:5px;border-radius:50%;display:inline-block;width:6px;height:6px}
+.steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:44px 1fr;gap:1rem;position:relative}
+.sL{display:flex;flex-direction:column;align-items:center}
+.sL::before{content:'';position:absolute;top:26px;bottom:0;left:21px;width:2px;background:var(--bdr)}
+.step:last-child .sL::before{display:none}
+.sN{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.75rem;z-index:1}
+.sN.g{background:var(--grnD);color:var(--grn);border:1px solid rgba(0,255,136,.2)}
+.sN.r{background:var(--redD);color:var(--red);border:1px solid rgba(255,59,92,.2)}
+.sN.y{background:var(--ylwD);color:var(--ylw);border:1px solid rgba(255,184,0,.2)}
+.sN.b{background:var(--bluD);color:var(--blu);border:1px solid rgba(0,180,216,.2)}
+.sB{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.85rem}
+.sB h4{font-weight:600;font-size:.85rem;margin-bottom:.3rem}
+.sB p{font-size:.76rem;color:var(--mt);line-height:1.55}
+.sCd{margin-top:.5rem;background:rgba(0,0,0,.3);border:1px solid var(--bdr);border-radius:6px;padding:.5rem .75rem;font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--grn);overflow-x:auto;white-space:pre}
+.aG{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.7rem}
+.aI{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.025);border-radius:8px;padding:.6rem .75rem}
+.aL{font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;display:flex;align-items:center;gap:3px}
+.aL.c{color:var(--red)}.aL.v{color:var(--ylw)}.aL.i{color:var(--pur)}.aL.p{color:var(--grn)}
+.aT{font-size:.7rem;color:var(--mt);line-height:1.5}
+.tBar{display:flex;gap:2px;background:var(--bg2);border:1px solid var(--bdr);border-radius:8px;padding:3px;margin-bottom:1rem;overflow-x:auto}
+.tBar button{padding:.45rem .9rem;border:none;background:transparent;color:var(--mt);font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;cursor:pointer;border-radius:6px;transition:.2s;white-space:nowrap}
+.tBar button:hover{color:var(--fg)}.tBar button.on{color:var(--grn);background:var(--grnD)}
+.tC{display:none}.tC.on{display:block;animation:fu .3s ease}
+.tCard{position:relative;overflow:hidden}
+.tCard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.tCard.tm::before{background:linear-gradient(90deg,var(--red),var(--ylw))}
+.tCard.tp::before{background:linear-gradient(90deg,var(--ylw),var(--grn))}
+.tCard.td::before{background:linear-gradient(90deg,var(--pur),var(--red))}
+.tCard.ti::before{background:linear-gradient(90deg,var(--blu),var(--pur))}
+.tH{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem}
+.tI{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.tI.tm{background:var(--redD);color:var(--red)}.tI.tp{background:var(--ylwD);color:var(--ylw)}.tI.td{background:var(--purD);color:var(--pur)}.tI.ti{background:var(--bluD);color:var(--blu)}
+.tNm{font-weight:700;font-size:.92rem}
+.sev{font-family:'JetBrains Mono',monospace;font-size:.55rem;padding:1px 6px;border-radius:3px;font-weight:500}
+.sCr{background:var(--redD);color:var(--red)}.sH{background:var(--ylwD);color:var(--ylw)}
+.tDs{font-size:.76rem;color:var(--mt);margin-bottom:.4rem;line-height:1.55}
+.malVis{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;margin-top:1rem}
+.malStats{display:flex;gap:1.5rem;padding:.7rem 1rem;border-bottom:1px solid var(--bdr);font-family:'JetBrains Mono',monospace;font-size:.7rem}
+.malStats span{color:var(--mt)}.malStats b{color:var(--fg);font-weight:600}
+.malStats .red b{color:var(--red)}
+.malFlow{display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-bottom:1px solid var(--bdr);font-family:'JetBrains Mono',monospace;font-size:.6rem}
+.malFlow span{padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.04);color:var(--mt)}
+.malFlow .fc{background:var(--grnD);color:var(--grn)}.malFlow .fe{background:var(--ylwD);color:var(--ylw)}.malFlow .fi{background:var(--redD);color:var(--red)}.malFlow .fq{background:var(--purD);color:var(--pur)}
+.malFlow i{color:var(--mt);font-size:.5rem}
+#malCanvas{width:100%;height:320px;display:block}
+.malBtns{display:flex;gap:.5rem;padding:.7rem 1rem;flex-wrap:wrap}
+.mBtn{padding:.4rem .85rem;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:500;cursor:pointer;border:1px solid var(--bdr);background:var(--card);color:var(--fg);transition:.2s;display:flex;align-items:center;gap:5px}
+.mBtn:hover{border-color:var(--red);background:var(--redD);color:var(--red)}.mBtn.av:hover{border-color:var(--grn);background:var(--grnD);color:var(--grn)}.mBtn.rst:hover{border-color:var(--blu);background:var(--bluD);color:var(--blu)}
+.phVis{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;margin-top:1rem}
+.phTop{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;border-bottom:1px solid var(--bdr)}
+.phDetect{display:flex;align-items:center;gap:.6rem;font-family:'JetBrains Mono',monospace;font-size:.68rem}
+.phDetect .sw{position:relative;width:36px;height:20px;border-radius:10px;background:var(--bdr);cursor:pointer;transition:.3s}
+.phDetect .sw.on{background:var(--grn)}
+.phDetect .sw::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.3s}
+.phDetect .sw.on::after{left:18px}
+.phTabs{display:flex;gap:2px}
+.phTabs button{padding:.3rem .7rem;border:none;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:.62rem;cursor:pointer;background:transparent;color:var(--mt);transition:.2s}
+.phTabs button.on{background:var(--grnD);color:var(--grn)}.phTabs button.fake.on{background:var(--redD);color:var(--red)}
+.phBody{display:flex;min-height:380px}
+.phBrowser{flex:1;border-right:1px solid var(--bdr)}
+.phUrlBar{display:flex;align-items:center;gap:.5rem;padding:.4rem .7rem;background:rgba(0,0,0,.25);border-bottom:1px solid var(--bdr);font-family:'JetBrains Mono',monospace;font-size:.62rem}
+.phUrlBar .dots{display:flex;gap:3px}.phUrlBar .dots span{width:6px;height:6px;border-radius:50%}
+.phUrlBar .dots span:nth-child(1){background:var(--red)}.phUrlBar .dots span:nth-child(2){background:var(--ylw)}.phUrlBar .dots span:nth-child(3){background:var(--grn)}
+.phUrl{flex:1;padding:3px 8px;border-radius:4px;background:rgba(0,0,0,.3);border:1px solid var(--bdr);color:var(--mt);font-size:.6rem;display:flex;align-items:center;gap:4px}
+.phUrl i{color:var(--grn);font-size:.55rem}.phUrl.warn{border-color:var(--red);color:var(--red)}.phUrl.warn i{color:var(--red)}
+.phGmail{padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1}
+.phGmail .gLogo{width:60px;height:60px;margin-bottom:.75rem;display:flex;align-items:center;justify-content:center}
+.phGmail .gLogo svg{width:100%;height:100%}
+.phGmail h3{font-size:.95rem;font-weight:500;margin-bottom:.15rem;color:var(--fg)}
+.phGmail p{font-size:.78rem;color:var(--mt);margin-bottom:1.2rem}
+.phGmail input{width:100%;max-width:300px;padding:.55rem .75rem;border-radius:6px;border:1px solid var(--bdr);background:rgba(0,0,0,.2);color:var(--fg);font-size:.8rem;margin-bottom:.5rem;outline:none;font-family:inherit}
+.phGmail input:focus{border-color:rgba(0,255,136,.3)}
+.phGmail .gBtn{padding:.5rem 1.5rem;border-radius:5px;border:none;background:#1a73e8;color:#fff;font-size:.82rem;cursor:pointer;font-weight:500;margin-top:.3rem}
+.phGmail .gBtn:hover{background:#1557b0}
+.phSide{width:220px;padding:.7rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;overflow-y:auto;max-height:380px}
+.phSide h5{font-size:.65rem;font-weight:600;color:var(--mt);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:1px}
+.phCheck{padding:.4rem .5rem;border-radius:5px;margin-bottom:.3px;display:flex;align-items:flex-start;gap:5px}
+.phCheck.pass{color:var(--grn);background:rgba(0,255,136,.04)}.phCheck.fail{color:var(--red);background:rgba(255,59,92,.04)}.phCheck.warn{color:var(--ylw);background:rgba(255,184,0,.04)}
+.phCheck i{margin-top:2px;font-size:.55rem;flex-shrink:0}
+.phVerdict{margin-top:.6rem;padding:.5rem;border-radius:6px;text-align:center;font-weight:600;font-size:.7rem}
+.phVerdict.safe{background:var(--grnD);color:var(--grn);border:1px solid rgba(0,255,136,.2)}.phVerdict.danger{background:var(--redD);color:var(--red);border:1px solid rgba(255,59,92,.2)}
+.ddosVis{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;margin-top:1rem}
+.ddosStats{display:flex;gap:1.5rem;padding:.6rem 1rem;border-bottom:1px solid var(--bdr);font-family:'JetBrains Mono',monospace;font-size:.68rem}
+.ddosStats span{color:var(--mt)}.ddosStats b{font-weight:600}
+.ddosStats .r b{color:var(--red)}.ddosStats .o b{color:var(--ylw)}
+#ddosCanvas{width:100%;height:380px;display:block}
+.ddosBtns{display:flex;gap:.5rem;padding:.6rem 1rem}
+.ddosBtn{padding:.4rem .85rem;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:500;cursor:pointer;border:1px solid var(--bdr);background:var(--card);color:var(--fg);transition:.2s;display:flex;align-items:center;gap:5px}
+.ddosBtn:hover{border-color:var(--red);background:var(--redD);color:var(--red)}.ddosBtn.stop:hover{border-color:var(--grn);background:var(--grnD);color:var(--grn)}.ddosBtn.rst:hover{border-color:var(--blu);background:var(--bluD);color:var(--blu)}
+
+/* part c attack topo */
+.atkVis{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;overflow:hidden}
+.atkStats{display:flex;gap:1.5rem;padding:.55rem 1rem;border-bottom:1px solid var(--bdr);font-family:'JetBrains Mono',monospace;font-size:.66rem}
+.atkStats span{color:var(--mt)}.atkStats b{font-weight:600}
+.atkStats .r b{color:var(--red)}.atkStats .y b{color:var(--ylw)}.atkStats .g b{color:var(--grn)}
+.atkCanvasWrap{position:relative}
+.atkCanvasWrap canvas{width:100%;height:340px;display:block}
+.atkLegend{position:absolute;bottom:.5rem;right:.5rem;background:rgba(10,14,23,.88);border:1px solid var(--bdr);border-radius:6px;padding:.35rem .65rem;display:flex;gap:.65rem;font-size:.58rem;font-family:'JetBrains Mono',monospace}
+.atkLegend div{display:flex;align-items:center;gap:4px;color:var(--mt)}
+.atkLegend i{display:inline-block;width:6px;height:6px;border-radius:50%}
+
+.sI{display:flex;gap:.75rem;align-items:flex-start;padding:.75rem .85rem;background:rgba(0,0,0,.15);border-radius:8px;border-left:3px solid}
+.sI h5{font-weight:600;font-size:.82rem;margin-bottom:1px}.sI p{font-size:.74rem;color:var(--mt)}
+footer{border-top:1px solid var(--bdr);padding:1.5rem 0;text-align:center;font-size:.72rem;color:var(--mt);margin-top:1.5rem}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.rv{opacity:0;transform:translateY(18px);transition:.55s cubic-bezier(.16,1,.3,1)}.rv.v{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nLk{display:none}.aG{grid-template-columns:1fr}.topoBox{height:300px}.phSide{display:none}.phBody{min-height:300px}.atkCanvasWrap canvas{height:260px}}
+@media(max-width:600px){.W{padding:0 1rem}section{padding:2.5rem 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nIn">
+    <div class="logo"><i class="fas fa-shield-halved"></i> NetSec Project</div>
+    <ul class="nLk">
+      <li><a href="#partA" class="on">Part A</a></li>
+      <li><a href="#partB">Part B</a></li>
+      <li><a href="#partC">Part C</a></li>
+      <li><a href="#summary">Summary</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="W">
+    <div class="heroIn">
+      <div class="badge"><span class="dot"></span> Computer Network Security Project</div>
+      <h1>LAN Security Breach & <em>Threat Identification</em></h1>
+      <p>A study of network vulnerabilities through real attack simulation on a local area network, packet analysis with Wireshark, and identification of common network threats with interactive demos.</p>
+      <div class="pr">
+        <div><div class="n">3</div><div class="l">Project Parts</div></div>
+        <div><div class="n">4</div><div class="l">Attack Types</div></div>
+        <div><div class="n">5</div><div class="l">Free Tools</div></div>
+        <div><div class="n">16</div><div class="l">Analysis Points</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PART A -->
+<section id="partA">
+  <div class="W">
+    <div class="dv"><span>Part A — LAN Security Breach Case Study</span></div>
+    <div class="stag">Implementation</div>
+    <h2 class="stit">LAN Security Breach Simulation</h2>
+    <p class="sdsc">Controlled LAN breach to understand real attack vectors. Done in VirtualBox — no real network was harmed.</p>
+    <div class="topoBox rv"><canvas id="topoCanvas"></canvas>
+      <div class="topoLeg">
+        <div><i style="background:var(--grn)"></i> Normal</div>
+        <div><i style="background:var(--red)"></i> Attacker</div>
+        <div><i style="background:var(--ylw)"></i> Target</div>
+        <div><i style="background:var(--blu)"></i> Router</div>
+      </div>
+    </div>
+    <div class="steps rv">
+      <div class="step"><div class="sL"><div class="sN g">1</div></div><div class="sB"><h4><i class="fas fa-server" style="color:var(--grn);margin-right:5px"></i>Create Isolated LAN</h4><p>Set up two VMs in VirtualBox — Kali Linux (attacker) and Windows 10 (victim). Both use Internal Network adapter so nothing leaks to the real network.</p><div class="sCd">VirtualBox > Network > Adapter 1: Internal Network ("LabLAN")
+Kali:   192.168.100.10/24
+Victim: 192.168.100.20/24
+ping 192.168.100.20</div></div></div>
+      <div class="step"><div class="sL"><div class="sN r">2</div></div><div class="sB"><h4><i class="fas fa-crosshairs" style="color:var(--red);margin-right:5px"></i>Simulate Attack (ARP Spoof + MITM)</h4><p>Poison ARP cache of victim and gateway so traffic flows through attacker. This intercepts passwords, cookies, everything unencrypted.</p><div class="sCd">echo 1 > /proc/sys/net/ipv4/ip_forward
+arpspoof -i eth0 -t 192.168.100.20 192.168.100.1
+arpspoof -i eth0 -t 192.168.100.1 192.168.100.20
+wireshark -i eth0</div></div></div>
+      <div class="step"><div class="sL"><div class="sN y">3</div></div><div class="sB"><h4><i class="fas fa-magnifying-glass" style="color:var(--ylw);margin-right:5px"></i>Analyze with Wireshark</h4><p>Filter for HTTP POST requests to find credentials. Check TCP streams, look for plaintext data, document as evidence.</p><div class="sCd">http.request.method == "POST"
+ip.addr == 192.168.100.20 && http
+arp.duplicate-address-detected</div></div></div>
+      <div class="step"><div class="sL"><div class="sN b">4</div></div><div class="sB"><h4><i class="fas fa-file-lines" style="color:var(--blu);margin-right:5px"></i>Document the Case</h4><p>Write up: topology, attack timeline, packet evidence, what data we got, why it worked, how to prevent it.</p><div class="sCd">Case Study:
+├── 1. Network Topology
+├── 2. Attack Timeline
+├── 3. Wireshark Evidence
+├── 4. Extracted Data
+├── 5. Root Cause & Impact
+└── 6. Prevention Steps</div></div></div>
+    </div>
+    <div class="card rv" style="margin-top:1.25rem;border-color:rgba(255,59,92,.15)">
+      <h3 style="font-size:.92rem;font-weight:600;margin-bottom:.85rem"><i class="fas fa-triangle-exclamation" style="color:var(--red);margin-right:5px"></i>ARP Spoofing — Analysis</h3>
+      <div class="aG">
+        <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">ARP is stateless with no authentication. Any LAN device can send fake ARP replies claiming to be the gateway, and victims accept them without verification.</div></div>
+        <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">The protocol itself — no validation of ARP responses. Switches forward ARP to all ports. OSes accept unsolicited replies and overwrite cache without checking.</div></div>
+        <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Full interception of unencrypted traffic — passwords, cookies, personal data. Can modify packets or cause DoS. Victim notices nothing unusual.</div></div>
+        <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">Static ARP for critical devices. Dynamic ARP Inspection (DAI) on switches. HTTPS everywhere. Network IDS for ARP anomalies. Port security.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART B -->
+<section id="partB">
+  <div class="W">
+    <div class="dv"><span>Part B — Threat Identification with Demo</span></div>
+    <div class="stag">Threat Analysis</div>
+    <h2 class="stit">Network Threat Identification</h2>
+    <p class="sdsc">Four major threats with interactive demos. Switch tabs and use the controls to see attacks in action.</p>
+    <div class="tBar rv">
+      <button class="on" data-t="malware">Malware</button>
+      <button data-t="phishing">Phishing</button>
+      <button data-t="ddos">DDoS</button>
+      <button data-t="mitm">MITM</button>
+    </div>
+    <div class="tC on" id="tc-malware">
+      <div class="card tCard tm rv">
+        <div class="tH"><div class="tI tm"><i class="fas fa-virus"></i></div><div><div class="tNm">Malware Attack</div><span class="sev sCr">Critical</span></div></div>
+        <p class="tDs">Malicious software — viruses, worms, trojans, ransomware — that infiltrates systems to steal data or gain access. On a LAN it spreads through shared folders, SMB exploits like EternalBlue, or infected USBs.</p>
+        <div class="aG">
+          <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">Opening malicious attachments, downloading from untrusted sources, visiting compromised sites (drive-by downloads), unpatched software exploits, infected USB drives.</div></div>
+          <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">Unpatched OS/apps, no endpoint protection, weak access controls, disabled firewall, open SMB/RPC services, no network segmentation.</div></div>
+          <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Data theft/encryption (ransomware), system destabilization, backdoors, lateral movement across LAN, botnet recruitment, full network compromise.</div></div>
+          <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">Keep systems patched. Deploy AV/EDR. Network segmentation. Restrict USBs. Application whitelisting. User training. Tested offline backups.</div></div>
+        </div>
+        <div class="malVis">
+          <div class="malStats"><span>Total Nodes: <b id="malTotal">6</b></span><span class="red">Infected: <b id="malInf">0</b></span><span>Clean: <b id="malClean">6</b></span></div>
+          <div class="malFlow"><span class="fc">Clean</span><i class="fas fa-arrow-right"></i><span class="fe">Exposed</span><i class="fas fa-arrow-right"></i><span class="fi">Infected</span><i class="fas fa-arrow-right"></i><span class="fq">Quarantined</span></div>
+          <canvas id="malCanvas"></canvas>
+          <div class="malBtns">
+            <button class="mBtn" onclick="malAttack('usb')"><i class="fas fa-usb"></i> USB Attack</button>
+            <button class="mBtn" onclick="malAttack('email')"><i class="fas fa-envelope"></i> Email Attack</button>
+            <button class="mBtn av" onclick="malScan()"><i class="fas fa-shield-virus"></i> RUN AV SCAN</button>
+            <button class="mBtn rst" onclick="malReset()"><i class="fas fa-rotate-right"></i> RESET</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tC" id="tc-phishing">
+      <div class="card tCard tp rv">
+        <div class="tH"><div class="tI tp"><i class="fas fa-fish"></i></div><div><div class="tNm">Phishing Attack</div><span class="sev sH">High</span></div></div>
+        <p class="tDs">Social engineering through fake emails or websites that impersonate trusted entities. Tricks victims into giving up credentials or installing malware.</p>
+        <div class="aG">
+          <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">Psychological manipulation — urgency, authority, fear. Lack of awareness training. Missing email auth (SPF/DKIM/DMARC). Hard to distinguish real from fake domains.</div></div>
+          <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">Primarily human factor. Also: missing email auth, no URL filtering, no MFA, homograph domains, lookalike URLs.</div></div>
+          <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Credential compromise, account takeover, financial fraud, malware installation, data breaches, regulatory fines.</div></div>
+          <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">MFA everywhere. SPF/DKIM/DMARC. Phishing simulation drills. Email filtering. Train users to check senders, hover links, report suspicious emails.</div></div>
+        </div>
+        <div class="phVis">
+          <div class="phTop">
+            <div class="phDetect"><div class="sw" id="phSwitch" onclick="togglePhDetect()"></div><span id="phSwLabel" style="color:var(--mt)">PHISHING DETECTION: OFF</span></div>
+            <div class="phTabs"><button class="on" id="phRealBtn" onclick="switchPhSite('real')">REAL SITE</button><button class="fake" id="phFakeBtn" onclick="switchPhSite('fake')">PHISHING SITE</button></div>
+          </div>
+          <div class="phBody">
+            <div class="phBrowser">
+              <div class="phUrlBar"><div class="dots"><span></span><span></span><span></span></div><div class="phUrl" id="phUrlBar"><i class="fas fa-lock"></i> <span id="phUrlText">https://accounts.google.com/signin</span></div></div>
+              <div class="phGmail">
+                <div class="gLogo"><svg viewBox="0 0 75 75" fill="none"><path d="M37.5 10L10 28v30h20V42l7.5-5 7.5 5v16h20V28L37.5 10z" fill="#4285f4"/><path d="M10 28l27.5-18L65 28" stroke="#fbbc04" stroke-width="3" fill="none"/><path d="M52 58V42l-14.5-9.5L23 42v16" fill="#34a853"/></svg></div>
+                <h3 id="phTitle">Sign in</h3><p id="phSub">to continue to Gmail</p>
+                <input type="text" placeholder="Email or phone"><input type="password" placeholder="Enter your password"><button class="gBtn">Next &rarr;</button>
+              </div>
+            </div>
+            <div class="phSide"><h5>Security Checks</h5><div id="phChecks"></div><div id="phVerdict"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tC" id="tc-ddos">
+      <div class="card tCard td rv">
+        <div class="tH"><div class="tI td"><i class="fas fa-bolt"></i></div><div><div class="tNm">DDoS Attack</div><span class="sev sCr">Critical</span></div></div>
+        <p class="tDs">Distributed Denial of Service — a botnet floods a target from many sources at once, overwhelming resources so legitimate users can't connect.</p>
+        <div class="aG">
+          <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">Botnets from prior malware infections attack on command. Amplification via DNS/NTP/Memcached reflection. Motives: extortion, hacktivism, distraction during data theft.</div></div>
+          <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">Insufficient bandwidth/capacity. No DDoS mitigation. Open DNS resolvers for amplification. No SYN cookies. No rate limiting or anomaly detection.</div></div>
+          <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Complete downtime for hours/days. Revenue loss. Customer trust destroyed. Emergency costs. Collateral damage to shared hosting.</div></div>
+          <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">DDoS protection (Cloudflare, AWS Shield). CDN. Rate limiting. SYN cookies. Incident response plan. Anycast routing.</div></div>
+        </div>
+        <div class="ddosVis">
+          <div class="ddosStats"><span>Bots: <b>9</b></span><span class="r">Packets/sec: <b id="ddosPps">0</b></span><span class="o">Server Status: <b id="ddosStatus">Online</b></span></div>
+          <canvas id="ddosCanvas"></canvas>
+          <div class="ddosBtns">
+            <button class="ddosBtn" id="ddosStartBtn" onclick="toggleDdos()"><i class="fas fa-play"></i> Launch Attack</button>
+            <button class="ddosBtn stop" onclick="stopDdos()"><i class="fas fa-stop"></i> Stop</button>
+            <button class="ddosBtn rst" onclick="resetDdos()"><i class="fas fa-rotate-right"></i> Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tC" id="tc-mitm">
+      <div class="card tCard ti rv">
+        <div class="tH"><div class="tI ti"><i class="fas fa-user-secret"></i></div><div><div class="tNm">Man-in-the-Middle (MITM)</div><span class="sev sCr">Critical</span></div></div>
+        <p class="tDs">Attacker secretly intercepts and possibly alters communication between two parties who think they're talking directly. Done via ARP spoofing, DNS spoofing, or rogue WiFi.</p>
+        <div class="aG">
+          <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">Weak LAN protocols with no auth (ARP, DHCP). Open/weak WiFi. No certificate pinning. DNS forgery. Physical proximity for rogue APs. SSL downgrade.</div></div>
+          <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">Trusting ARP/DHCP blindly. HTTP instead of HTTPS. Missing HSTS (enables SSL stripping). No cert transparency. Weak WiFi. Apps accepting self-signed certs.</div></div>
+          <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Full interception of sensitive data. Modify transactions in transit. Session hijacking via cookies. Inject malware into downloads. Both parties unaware.</div></div>
+          <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">HTTPS + HSTS preloading. Certificate pinning. Enterprise PKI. DAI on switches. WPA3 + MFP. VPN for sensitive work. Cert anomaly monitoring.</div></div>
+        </div>
+        <div class="malVis"><canvas id="mitmCanvas" width="600" height="320" style="width:100%;height:320px;display:block"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART C -->
+<section id="partC">
+  <div class="W">
+    <div class="dv"><span>Part C — Network Usage Analysis</span></div>
+    <div class="stag">Wireshark Analysis</div>
+    <h2 class="stit">Attack Analysis from Network Traffic</h2>
+    <p class="sdsc">Wireshark captures reveal attacks happening on the wire. Each attack shown as network topology with cause, vulnerability, impact, and prevention.</p>
+    <div class="card rv" style="margin-bottom:1.25rem">
+      <h3 style="font-size:.9rem;font-weight:600;margin-bottom:.85rem"><i class="fas fa-download" style="color:var(--grn);margin-right:5px"></i>Wireshark Installation</h3>
+      <div class="steps">
+        <div class="step"><div class="sL"><div class="sN g">1</div></div><div class="sB"><h4>Download</h4><p>Go to wireshark.org, download for your OS. Verify SHA256 hash.</p></div></div>
+        <div class="step"><div class="sL"><div class="sN g">2</div></div><div class="sB"><h4>Install with Npcap</h4><p>On Windows, Npcap handles packet capture — installer offers it automatically.</p></div></div>
+        <div class="step"><div class="sL"><div class="sN g">3</div></div><div class="sB"><h4>Pick Interface & Capture</h4><p>Select your active interface, click the shark fin to start capturing.</p></div></div>
+        <div class="step"><div class="sL"><div class="sN g">4</div></div><div class="sB"><h4>Use Filters</h4><p><code style="color:var(--grn);background:var(--grnD);padding:1px 5px;border-radius:3px;font-size:.68rem">http</code> for web traffic, <code style="color:var(--grn);background:var(--grnD);padding:1px 5px;border-radius:3px;font-size:.68rem">ip.addr==x.x.x.x</code> for specific host.</p></div></div>
+      </div>
+    </div>
+
+    <div class="rv">
+      <div class="tBar" id="atkTabBar">
+        <button class="on" data-at="sniff">Packet Sniffing</button>
+        <button data-at="dns">DNS Spoofing</button>
+        <button data-at="ssl">SSL Stripping</button>
+        <button data-at="session">Session Hijacking</button>
+        <button data-at="deauth">WiFi Deauth</button>
+        <button data-at="replay">Credential Replay</button>
+      </div>
+
+      <!-- Packet Sniffing -->
+      <div class="tC on" id="atc-sniff">
+        <div class="atkVis">
+          <div class="atkStats"><span>Targets: <b>5</b></span><span class="r">Packets Captured: <b id="sniffPkts">0</b></span><span class="y">Protocol: <b>HTTP / FTP</b></span></div>
+          <div class="atkCanvasWrap"><canvas id="sniffCanvas"></canvas>
+            <div class="atkLegend"><div><i style="background:var(--red)"></i> Attacker</div><div><i style="background:var(--ylw)"></i> Victims</div><div><i style="background:var(--grn)"></i> Server</div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:.85rem">
+          <div class="aG">
+            <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">Network interface in promiscuous mode accepts all packets. On shared networks every frame is visible. ARP spoofing defeats switch isolation entirely, letting the attacker capture all traffic from specific targets.</div></div>
+            <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">Unencrypted protocols (HTTP, FTP, Telnet) transmit payload in plaintext. Switches without port security allow MAC flooding. No network-level encryption like IPSec deployed on the LAN.</div></div>
+            <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Wireshark captures show complete URLs, POST data with login credentials, session cookies enabling hijacking, and email content — all readable without any decryption effort.</div></div>
+            <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">Enforce HTTPS/TLS on all services. Replace FTP with SFTP, Telnet with SSH. Deploy switches with port security. Implement IPSec for LAN encryption. Monitor for promiscuous mode interfaces.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DNS Spoofing -->
+      <div class="tC" id="atc-dns">
+        <div class="atkVis">
+          <div class="atkStats"><span>Victims: <b>5</b></span><span class="r">Spoofed Replies: <b id="dnsSpoof">0</b></span><span class="y">Fake IP: <b>192.168.100.10</b></span></div>
+          <div class="atkCanvasWrap"><canvas id="dnsCanvas"></canvas>
+            <div class="atkLegend"><div><i style="background:var(--red)"></i> Spoofed Source</div><div><i style="background:var(--ylw)"></i> Victims</div><div><i style="background:var(--blu)"></i> Real DNS</div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:.85rem">
+          <div class="aG">
+            <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">DNS uses UDP with no response authentication. Attacker races the real DNS server by sending forged replies faster. Unencrypted DNS queries reveal exactly which domain the victim is resolving.</div></div>
+            <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">No DNSSEC validation. Predictable transaction IDs make spoofing trivial. No DNS over HTTPS (DoH) or DNS over TLS (DoT) configured on clients.</div></div>
+            <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Wireshark shows DNS response from wrong source IP pointing to attacker-controlled address instead of real server IP. Victims land on phishing pages that harvest credentials.</div></div>
+            <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">Enable DNSSEC validation. Use DoH or DoT on clients. Randomize transaction IDs and source ports. Monitor for DNS responses from unexpected sources in captures.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SSL Stripping -->
+      <div class="tC" id="atc-ssl">
+        <div class="atkVis">
+          <div class="atkStats"><span>Victim: <b>192.168.100.20</b></span><span class="r">Stripped Sessions: <b id="sslStrip">0</b></span><span class="y">Downgrade: <b>HTTPS → HTTP</b></span></div>
+          <div class="atkCanvasWrap"><canvas id="sslCanvas"></canvas>
+            <div class="atkLegend"><div><i style="background:var(--red)"></i> Attacker (MITM)</div><div><i style="background:var(--ylw)"></i> Victim</div><div><i style="background:var(--grn)"></i> Real Server</div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:.85rem">
+          <div class="aG">
+            <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">When user types "example.com" without https://, browser first sends HTTP. Attacker intercepts, makes HTTPS request to real server, serves response back over HTTP. Entire session stays plaintext.</div></div>
+            <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">Missing HSTS header — the single thing that prevents SSL stripping. Without HSTS, browsers accept HTTP to sites that support HTTPS. No certificate pinning in the application.</div></div>
+            <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Wireshark shows victim making HTTP requests to attacker while attacker makes HTTPS to real server. All form submissions, passwords, cookies captured in plaintext on the wire.</div></div>
+            <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">Enable HSTS with long max-age and include subdomains. Submit to HSTS preloading list. Use certificate pinning. Ensure all internal links use https:// explicitly.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Session Hijacking -->
+      <div class="tC" id="atc-session">
+        <div class="atkVis">
+          <div class="atkStats"><span>Target Server: <b>webapp.com</b></span><span class="r">Cookies Stolen: <b id="sessStolen">0</b></span><span class="y">Method: <b>Cookie Replay</b></span></div>
+          <div class="atkCanvasWrap"><canvas id="sessCanvas"></canvas>
+            <div class="atkLegend"><div><i style="background:var(--red)"></i> Attacker</div><div><i style="background:var(--ylw)"></i> Victim</div><div><i style="background:var(--grn)"></i> Web Server</div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:.85rem">
+          <div class="aG">
+            <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">Session cookies without HttpOnly flag are accessible via XSS, and without Secure flag sent over HTTP. On compromised networks, packet sniffing captures Set-Cookie and Cookie headers directly.</div></div>
+            <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">Cookies missing HttpOnly and Secure flags. Session tokens not bound to client IP or user-agent. Predictable session IDs. No session rotation after login. Weak same-site policy.</div></div>
+            <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Wireshark shows "Set-Cookie: session=abc123" in response and "Cookie: session=abc123" in requests. Attacker copies the value, gains full authenticated access — no password needed, no MFA triggered.</div></div>
+            <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">Set HttpOnly and Secure flags on all cookies. Use SameSite=Strict or Lax. Bind sessions to IP+user-agent hash. Rotate session IDs after login. Short timeouts. Token-based auth with refresh rotation.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WiFi Deauth -->
+      <div class="tC" id="atc-deauth">
+        <div class="atkVis">
+          <div class="atkStats"><span>AP Target: <b>CorpWiFi</b></span><span class="r">Deauth Frames: <b id="deauthFr">0</b></span><span class="y">Clients Hit: <b>5</b></span></div>
+          <div class="atkCanvasWrap"><canvas id="deauthCanvas"></canvas>
+            <div class="atkLegend"><div><i style="background:var(--red)"></i> Attacker</div><div><i style="background:var(--ylw)"></i> Disconnected</div><div><i style="background:var(--blu)"></i> Access Point</div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:.85rem">
+          <div class="aG">
+            <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">WiFi management frames including deauth are unauthenticated in WPA2. Anyone with a wireless adapter in monitor mode forges deauth frames from the router's MAC, forcing disconnection.</div></div>
+            <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">WPA2 doesn't protect management frames. Devices auto-reconnect to known SSIDs without verifying AP identity. No PMF (Protected Management Frames) enabled. Users don't notice brief disconnections.</div></div>
+            <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Wireshark shows flood of deauth frames with source = router MAC but from attacker's MAC. Victim reconnects to evil twin. All subsequent traffic flows through attacker's rogue AP.</div></div>
+            <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">Use WPA3 which mandates PMF. If on WPA2, enable PMF. Don't auto-reconnect to open networks. Use VPN on WiFi. Educate users about evil twin risks in public spaces.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Credential Replay -->
+      <div class="tC" id="atc-replay">
+        <div class="atkVis">
+          <div class="atkStats"><span>Target: <b>FTP Server</b></span><span class="r">Replayed Packets: <b id="replayPkts">0</b></span><span class="y">Auth: <b>USER/PASS plaintext</b></span></div>
+          <div class="atkCanvasWrap"><canvas id="replayCanvas"></canvas>
+            <div class="atkLegend"><div><i style="background:var(--red)"></i> Attacker (Replay)</div><div><i style="background:var(--ylw)"></i> Original Client</div><div><i style="background:var(--grn)"></i> FTP Server</div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:.85rem">
+          <div class="aG">
+            <div class="aI"><div class="aL c"><i class="fas fa-fire"></i> Cause</div><div class="aT">FTP, Telnet, HTTP Basic Auth send credentials in every request with no nonce or timestamp. Captured packet is a complete valid authentication that tcpreplay can resend identically.</div></div>
+            <div class="aI"><div class="aL v"><i class="fas fa-bug"></i> Vulnerability</div><div class="aT">Authentication without replay protection — no nonce, no timestamp, no challenge. No mutual authentication. Plaintext credential protocols still used on internal networks.</div></div>
+            <div class="aI"><div class="aL i"><i class="fas fa-explosion"></i> Impact</div><div class="aT">Wireshark shows "USER admin\r\n" + "PASS password123\r\n" in FTP. Attacker saves TCP stream, replays with tcpreplay. Server accepts as valid login without any additional verification.</div></div>
+            <div class="aI"><div class="aL p"><i class="fas fa-shield-halved"></i> Prevention</div><div class="aT">Replace FTP/Telnet with SFTP/SSH. Use digest auth or OAuth instead of basic auth. Implement nonce/timestamp in auth. Use TLS with unique session keys. Deploy IDS detecting packet replays.</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="W">
+    <div class="dv"><span>Project Summary</span></div>
+    <div class="card rv" style="border-color:rgba(0,255,136,.1);max-width:820px;margin:0 auto">
+      <h3 style="font-size:1rem;font-weight:600;margin-bottom:1rem;text-align:center"><i class="fas fa-clipboard-check" style="color:var(--grn);margin-right:5px"></i>Key Findings</h3>
+      <div style="display:grid;gap:.6rem">
+        <div class="sI" style="border-color:var(--red)"><i class="fas fa-circle-exclamation" style="color:var(--red);margin-top:2px"></i><div><h5>LAN protocols are fundamentally insecure</h5><p>ARP, DHCP, DNS have no authentication. That's why ARP spoofing works so easily with free tools. These protocols were designed for trusting networks that don't exist anymore.</p></div></div>
+        <div class="sI" style="border-color:var(--ylw)"><i class="fas fa-triangle-exclamation" style="color:var(--ylw);margin-top:2px"></i><div><h5>Humans are still the weakest link</h5><p>Phishing bypasses every technical control by targeting people. No firewall stops a user from typing their password into a fake page. Training and MFA are the real defenses.</p></div></div>
+        <div class="sI" style="border-color:var(--blu)"><i class="fas fa-circle-info" style="color:var(--blu);margin-top:2px"></i><div><h5>Encryption is non-negotiable</h5><p>Wireshark clearly shows HTTP, FTP, Telnet expose everything. There's no excuse for unencrypted protocols. HTTPS, SSH, VPN are basics, not extras.</p></div></div>
+        <div class="sI" style="border-color:var(--grn)"><i class="fas fa-circle-check" style="color:var(--grn);margin-top:2px"></i><div><h5>Defense in depth is the only way</h5><p>No single measure is enough. Segmentation + encryption + endpoint protection + IDS + access controls + training — layered together they actually work.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="W"><p>Computer Network Security Project</p><p style="margin-top:.25rem;font-size:.65rem;opacity:.4">All attacks simulated in isolated VirtualBox VMs. Educational purposes only.</p></div></footer>
+
+<script>
+/* === NAV === */
+const nLks=document.querySelectorAll('.nLk a'),ss=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{let c='';ss.forEach(s=>{if(scrollY>=s.offsetTop-160)c=s.id});nLks.forEach(a=>{a.classList.toggle('on',a.getAttribute('href')==='#'+c)})});
+const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')})},{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>ob.observe(el));
+
+/* === PART B TABS === */
+document.querySelectorAll('#partB .tBar button').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('#partB .tBar button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('#partB .tC').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('tc-'+b.dataset.t).classList.add('on');if(b.dataset.t==='malware')initMalCanvas();if(b.dataset.t==='ddos')initDdosCanvas();if(b.dataset.t==='mitm')initMitmCanvas();if(b.dataset.t==='phishing')switchPhSite(phCurrentSite)})});
+
+/* === PART C ATTACK TABS === */
+const atkInited={};
+document.querySelectorAll('#atkTabBar button').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('#atkTabBar button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('#partC .tC').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('atc-'+b.dataset.at).classList.add('on');if(!atkInited[b.dataset.at]){atkInited[b.dataset.at]=true;initAtkCanvas(b.dataset.at)}})});
+
+/* === TOPO CANVAS === */
+const tc=document.getElementById('topoCanvas'),tx=tc.getContext('2d');let tF,tpk=[];
+function rT(){const b=tc.parentElement;tc.width=b.clientWidth*devicePixelRatio;tc.height=b.clientHeight*devicePixelRatio;tx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+function gN(){const w=tc.width/devicePixelRatio,h=tc.height/devicePixelRatio,cx=w/2,cy=h/2;return{r:{x:cx,y:cy-50,l:'Gateway\n192.168.100.1',c:'#00b4d8',i:'R'},sw:{x:cx,y:cy+50,l:'Switch',c:'#7a8ba8',i:'SW'},a:{x:cx-200,y:cy+155,l:'Attacker (Kali)\n192.168.100.10',c:'#ff3b5c',i:'ATK'},v1:{x:cx+65,y:cy+155,l:'Victim 1 (Win)\n192.168.100.20',c:'#ffb800',i:'PC'},v2:{x:cx+200,y:cy+155,l:'Victim 2 (Ubuntu)\n192.168.100.30',c:'#ffb800',i:'PC'},srv:{x:cx,y:cy-145,l:'Server\n192.168.100.50',c:'#00ff88',i:'SRV'}}}
+function dN(n,t){const r=22,p=Math.sin(t*.003+n.x)*1.2;const g=tx.createRadialGradient(n.x,n.y,0,n.x,n.y,r+14+p);g.addColorStop(0,n.c+'20');g.addColorStop(1,'rgba(0,0,0,0)');tx.fillStyle=g;tx.beginPath();tx.arc(n.x,n.y,r+14+p,0,Math.PI*2);tx.fill();tx.beginPath();tx.arc(n.x,n.y,r,0,Math.PI*2);tx.fillStyle='rgba(10,14,23,.92)';tx.fill();tx.strokeStyle=n.c;tx.lineWidth=1.5;tx.stroke();tx.fillStyle=n.c;tx.font='600 9px "JetBrains Mono"';tx.textAlign='center';tx.textBaseline='middle';tx.fillText(n.i,n.x,n.y);tx.fillStyle='#b0b8c8';tx.font='500 8px "JetBrains Mono"';n.l.split('\n').forEach((l,i)=>tx.fillText(l,n.x,n.y+r+12+i*11))}
+function dL(a,b,c,d){tx.beginPath();if(d)tx.setLineDash([4,3]);else tx.setLineDash([]);tx.moveTo(a.x,a.y);tx.lineTo(b.x,b.y);tx.strokeStyle=c;tx.lineWidth=1.2;tx.stroke();tx.setLineDash([])}
+function aT(t){const w=tc.width/devicePixelRatio,h=tc.height/devicePixelRatio;tx.clearRect(0,0,w,h);const N=gN();dL(N.srv,N.r,'rgba(0,255,136,.2)');dL(N.r,N.sw,'rgba(0,180,216,.2)');dL(N.sw,N.a,'rgba(255,59,92,.25)',true);dL(N.sw,N.v1,'rgba(255,184,0,.2)');dL(N.sw,N.v2,'rgba(255,184,0,.2)');const sa=.12+Math.sin(t*.004)*.1;dL(N.a,N.v1,`rgba(255,59,92,${sa})`,true);dL(N.a,N.r,`rgba(255,59,92,${sa})`,true);Object.values(N).forEach(n=>dN(n,t));if(Math.random()<.02){const tg=Math.random()>.5?N.v1:N.v2;tpk.push({fx:N.a.x,fy:N.a.y,tx:tg.x,ty:tg.y,p:0,s:.006+Math.random()*.004,c:'#ff3b5c'})}if(Math.random()<.015){const tg=Math.random()>.5?N.v1:N.v2;tpk.push({fx:N.srv.x,fy:N.srv.y,tx:tg.x,ty:tg.y,p:0,s:.004+Math.random()*.003,c:'#00ff88'})}tpk.forEach(pk=>{pk.p+=pk.s;const x=pk.fx+(pk.tx-pk.fx)*pk.p,y=pk.fy+(pk.ty-pk.fy)*pk.p,a=pk.p<.1?pk.p*10:pk.p>.9?(1-pk.p)*10:1;tx.globalAlpha=a;tx.beginPath();tx.arc(x,y,2,0,Math.PI*2);tx.fillStyle=pk.c;tx.fill();tx.globalAlpha=1});tpk=tpk.filter(pk=>pk.p<1);tF=requestAnimationFrame(aT)}
+rT();aT(0);window.addEventListener('resize',()=>{cancelAnimationFrame(tF);rT();aT(0)});
+
+/* === GENERIC ATTACK TOPO DRAWER === */
+function createAtkDrawer(canvasId,config){
+  const c=document.getElementById(canvasId),ctx=c.getContext('2d');
+  function rz(){const b=c.parentElement;c.width=b.clientWidth*devicePixelRatio;c.height=340*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+  rz();const w=()=>c.width/devicePixelRatio,h=()=>c.height/devicePixelRatio;
+  const cx=()=>w()/2,cy=()=>h()/2;
+  const dots=[];
+  config.sources.forEach((s,i)=>{for(let j=0;j<(s.dots||1);j++){dots.push({si:i,phase:Math.random()*Math.PI*2,speed:.012+Math.random()*.01+offset(i)})}});
+  function offset(i){return i*.002}
+  let cnt=0;
+  function draw(t){
+    ctx.clearRect(0,0,w(),h());const cX=cX2=cx(),cY=cy();
+    /* center node */
+    const stress=config.active?.4+Math.sin(t*.003)*.25:0;
+    if(config.active){const sg=ctx.createRadialGradient(cX,cY,0,cX,cY,35);sg.addColorStop(0,`rgba(255,59,92,${stress*.4})`);sg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(cX,cY,35,0,Math.PI*2);ctx.fill()}
+    drawHex(ctx,cX,cY,20,config.centerCol||'#00b4d8',config.centerLabel);
+    /* source nodes */
+    config.sources.forEach((s,i)=>{
+      const bx=cX+s.x*w(),by=cY+s.y*h();
+      ctx.beginPath();ctx.setLineDash([3,4]);ctx.moveTo(bx,by);ctx.lineTo(cX,cY);
+      ctx.strokeStyle=config.active?'rgba(255,59,92,.2)':'rgba(122,139,168,.12)';ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);
+      drawBox(ctx,bx,by,s.label,config.active?'#ff3b5c':s.col||'#7a8ba8');
+    });
+    /* moving dots */
+    if(config.active){
+      dots.forEach(d=>{
+        const s=config.sources[d.si];const bx=cX+s.x*w(),by=cY+s.y*h();
+        const prog=((t*d.speed+d.phase)%(Math.PI*2))/(Math.PI*2);
+        const dx=bx+(cX-bx)*prog,dy=by+(cY-by)*prog;
+        const al=prog<.05?prog*20:prog>.85?(1-prog)*6.7:.7;
+        ctx.globalAlpha=al;ctx.beginPath();ctx.arc(dx,dy,2.5,0,Math.PI*2);ctx.fillStyle=s.dotCol||'#ff3b5c';ctx.fill();ctx.globalAlpha=1;
+      });
+      cnt++;
+      if(config.counterId)document.getElementById(config.counterId).textContent=(cnt*50).toLocaleString();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw(0);
+  window.addEventListener('resize',()=>{rz();draw(0)});
+  return{start:()=>{config.active=true},stop:()=>{config.active=false;if(config.counterId)document.getElementById(config.counterId).textContent='0';cnt=0}};
+}
+
+function drawHex(ctx,x,y,r,col,label){
+  ctx.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/6;const px=x+r*Math.cos(a),py=y+r*Math.sin(a);i===0?ctx.moveTo(px,py):ctx.lineTo(px,py)}
+  ctx.closePath();ctx.fillStyle='rgba(10,14,23,.95)';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle=col;ctx.font='600 7px "JetBrains Mono"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x,y);
+}
+
+function drawBox(ctx,x,y,label,col){
+  const tw=ctx.measureText(label).width||40;
+  const bw=Math.max(52,tw+16);
+  ctx.beginPath();ctx.roundRect(x-bw/2,y-13,bw,26,5);ctx.fillStyle='rgba(10,14,23,.92)';ctx.fill();
+  ctx.strokeStyle=col;ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle=col;ctx.font='600 7px "JetBrains Mono"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x,y);
+}
+
+/* === ATTACK TOPO CONFIGS === */
+function initAtkCanvas(type){
+  switch(type){
+    case'sniff':createAtkDrawer('sniffCanvas',{
+      centerLabel:'SWITCH',centerCol:'#00ff88',active:true,counterId:'sniffPkts',
+      sources:[
+        {x:-.35,y:-.25,label:'PC-01',col:'#ffb800',dotCol:'#ffb800',dots:1},
+        {x:-.2,y:.35,label:'PC-02',col:'#ffb800',dotCol:'#ffb800',dots:1},
+        {x:.05,y:-.38,label:'PC-03',col:'#ffb800',dotCol:'#ffb800',dots:1},
+        {x:.25,y:.3,label:'SRV',col:'#ffb800',dotCol:'#ffb800',dots:1},
+        {x:.38,y:-.15,label:'PC-04',col:'#ffb800',dotCol:'#ffb800',dots:1},
+        {x:-.38,y:.05,label:'ATTACKER',col:'#ff3b5c',dotCol:'#ff3b5c',dots:3},
+      ]
+    });break;
+    case'dns':createAtkDrawer('dnsCanvas',{
+      centerLabel:'DNS',centerCol:'#00b4d8',active:true,counterId:'dnsSpoof',
+      sources:[
+        {x:-.35,y:-.22,label:'VICTIM-1',col:'#ffb800',dotCol:'#ff3b5c',dots:1},
+        {x:-.18,y:.32,label:'VICTIM-2',col:'#ffb800',dotCol:'#ff3b5c',dots:1},
+        {x:.08,y:-.35,label:'VICTIM-3',col:'#ffb800',dotCol:'#ff3b5c',dots:1},
+        {x:.28,y:.25,label:'VICTIM-4',col:'#ffb800',dotCol:'#ff3b5c',dots:1},
+        {x:.38,y:-.08,label:'VICTIM-5',col:'#ffb800',dotCol:'#ff3b5c',dots:1},
+        {x:-.38,y:.08,label:'SPOOFER',col:'#ff3b5c',dotCol:'#ff3b5c',dots:3},
+      ]
+    });break;
+    case'ssl':createAtkDrawer('sslCanvas',{
+      centerLabel:'ATTACKER',centerCol:'#ff3b5c',active:true,counterId:'sslStrip',
+      sources:[
+        {x:-.38,y:0,label:'VICTIM',col:'#ffb800',dotCol:'#ffb800',dots:1},
+        {x:.38,y:0,label:'REAL SERVER',col:'#00ff88',dotCol:'#00ff88',dots:1},
+      ]
+    });break;
+    case'session':createAtkDrawer('sessCanvas',{
+      centerLabel:'WEB SERVER',centerCol:'#00ff88',active:true,counterId:'sessStolen',
+      sources:[
+        {x:-.38,y:-.15,label:'VICTIM',col:'#ffb800',dotCol:'#ffb800',dots:1},
+        {x:-.38,y:.15,label:'ATTACKER',col:'#ff3b5c',dotCol:'#ff3b5c',dots:2},
+      ]
+    });break;
+    case'deauth':createAtkDrawer('deauthCanvas',{
+      centerLabel:'ACCESS POINT',centerCol:'#00b4d8',active:true,counterId:'deauthFr',
+      sources:[
+        {x:-.35,y:-.22,label:'CLIENT-1',col:'#ffb800',dotCol:'#ff3b5c',dots:1},
+        {x:-.15,y:.33,label:'CLIENT-2',col:'#ffb800',dotCol:'#ff3b5c',dots:1},
+        {x:.1,y:-.35,label:'CLIENT-3',col:'#ffb800',dotCol:'#ff3b5c',dots:1},
+        {x:.3,y:.22,label:'CLIENT-4',col:'#ffb800',dotCol:'#ff3b5c',dots:1},
+        {x:.38,y:-.05,label:'CLIENT-5',col:'#ffb800',dotCol:'#ff3b5c',dots:1},
+        {x:-.38,y:.05,label:'ATTACKER',col:'#ff3b5c',dotCol:'#ff3b5c',dots:4},
+      ]
+    });break;
+    case'replay':createAtkDrawer('replayCanvas',{
+      centerLabel:'FTP SERVER',centerCol:'#00ff88',active:true,counterId:'replayPkts',
+      sources:[
+        {x:-.38,y:0,label:'REAL CLIENT',col:'#ffb800',dotCol:'#ffb800',dots:1},
+        {x:.38,y:0,label:'ATTACKER',col:'#ff3b5c',dotCol:'#ff3b5c',dots:3},
+      ]
+    });break;
+  }
+}
+
+/* === MALWARE === */
+let malNodes,malFrame,malInited=false;
+const malStates={clean:'#00ff88',exposed:'#ffb800',infected:'#ff3b5c',quarantined:'#a855f7'};
+function initMalCanvas(){if(malInited)return;malInited=true;const c=document.getElementById('malCanvas'),ctx=c.getContext('2d');function rz(){const b=c.parentElement;c.width=b.clientWidth*devicePixelRatio;c.height=320*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}rz();const w=()=>c.width/devicePixelRatio,h=()=>c.height/devicePixelRatio;malNodes=[{id:'PC-01',x:.18,y:.35,state:'clean',target:'clean'},{id:'PC-02',x:.38,y:.2,state:'clean',target:'clean'},{id:'SERVER',x:.55,y:.5,state:'clean',target:'clean'},{id:'USB/SRC',x:.82,y:.3,state:'infected',target:'infected'},{id:'PC-83',x:.25,y:.75,state:'clean',target:'clean'},{id:'PC-84',x:.7,y:.78,state:'clean',target:'clean'}];const edges=[[0,1],[1,2],[2,3],[0,4],[2,4],[2,5],[1,5],[3,5],[0,2]];let malPkts=[];function draw(t){ctx.clearRect(0,0,w(),h());const cw=w(),ch=h();edges.forEach(([a,b])=>{const na=malNodes[a],nb=malNodes[b];ctx.beginPath();ctx.moveTo(na.x*cw,na.y*ch);ctx.lineTo(nb.x*cw,nb.y*ch);ctx.strokeStyle=(na.state==='infected'||nb.state==='infected')?'rgba(255,59,92,.2)':'rgba(122,139,168,.12)';ctx.lineWidth=1;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([])});if(Math.random()<.04){edges.forEach(([a,b])=>{if(malNodes[a].state==='infected'&&malNodes[b].state!=='infected'&&Math.random()<.3)malPkts.push({from:a,to:b,p:0})})}malPkts.forEach(pk=>{pk.p+=.012;const na=malNodes[pk.from],nb=malNodes[pk.to];const x=na.x*cw+(nb.x*cw-na.x*cw)*pk.p,y=na.y*ch+(nb.y*ch-na.y*ch)*pk.p;ctx.globalAlpha=pk.p<.1?pk.p*10:pk.p>.8?(1-pk.p)*5:.8;ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fillStyle='#ff3b5c';ctx.fill();ctx.globalAlpha=1});malPkts=malPkts.filter(pk=>pk.p<1);malNodes.forEach(n=>{n.state=n.target;const nx=n.x*cw,ny=n.y*ch,col=malStates[n.state];const g=ctx.createRadialGradient(nx,ny,0,nx,ny,28);g.addColorStop(0,col+'25');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(nx,ny,28,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.roundRect(nx-24,ny-24,48,48,8);ctx.fillStyle='rgba(10,14,23,.92)';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=col;ctx.font='600 8px "JetBrains Mono"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.id.replace('PC-','PC').replace('USB/SRC','USB'),nx,ny);ctx.fillStyle='#b0b8c8';ctx.font='500 8px "JetBrains Mono"';ctx.fillText(n.id,nx,ny+36);ctx.font='500 6px "JetBrains Mono"';ctx.fillStyle=col;ctx.fillText(n.state.charAt(0).toUpperCase()+n.state.slice(1),nx,ny+46)});updateMalStats();malFrame=requestAnimationFrame(draw)}draw(0);window.addEventListener('resize',()=>{cancelAnimationFrame(malFrame);rz();draw(0)})}
+function updateMalStats(){if(!malNodes)return;const inf=malNodes.filter(n=>n.target==='infected').length;document.getElementById('malTotal').textContent=malNodes.length;document.getElementById('malInf').textContent=inf;document.getElementById('malClean').textContent=malNodes.length-inf}
+function malAttack(type){if(!malNodes)return;const ci=malNodes.map((n,i)=>n.target==='clean'?i:-1).filter(i=>i>=0);if(!ci.length)return;malNodes[ci[0]].target='exposed';setTimeout(()=>{malNodes[ci[0]].target='infected'},800);let d=1600;for(let i=1;i<ci.length;i++){setTimeout(()=>{malNodes[ci[i]].target='exposed'},d);setTimeout(()=>{malNodes[ci[i]].target='infected'},d+800);d+=1600}}
+function malScan(){if(!malNodes)return;malNodes.filter(n=>n.target==='infected').forEach((n,i)=>{setTimeout(()=>{n.target='quarantined'},i*600)})}
+function malReset(){if(!malNodes)return;malNodes.forEach(n=>n.target='clean')}
+
+/* === PHISHING === */
+let phCurrentSite='real',phDetectOn=false;
+function switchPhSite(site){phCurrentSite=site;document.getElementById('phRealBtn').classList.toggle('on',site==='real');document.getElementById('phFakeBtn').classList.toggle('on',site==='fake');const ub=document.getElementById('phUrlBar'),ut=document.getElementById('phUrlText');if(site==='real'){ub.classList.remove('warn');ut.textContent='https://accounts.google.com/signin'}else{ub.classList.add('warn');ut.textContent='http://gma1l-login.com/signin'}updatePhChecks()}
+function togglePhDetect(){phDetectOn=!phDetectOn;const sw=document.getElementById('phSwitch'),lbl=document.getElementById('phSwLabel');sw.classList.toggle('on',phDetectOn);lbl.textContent='PHISHING DETECTION: '+(phDetectOn?'ON':'OFF');lbl.style.color=phDetectOn?'var(--grn)':'var(--mt)';updatePhChecks()}
+function updatePhChecks(){const el=document.getElementById('phChecks'),vd=document.getElementById('phVerdict');const f=phCurrentSite==='fake';const checks=f?[{t:'Domain: gma1l-login.com != google.com',s:'fail'},{t:'Protocol: HTTP (not HTTPS)',s:'fail'},{t:'SPF record: not found',s:'fail'},{t:'DKIM signature: missing',s:'fail'},{t:'URL has misspelling (1 not i)',s:'fail'},{t:'No HSTS header',s:'fail'},{t:'SSL certificate: invalid',s:'fail'}]:[{t:'Domain: accounts.google.com verified',s:'pass'},{t:'Protocol: HTTPS with TLS 1.3',s:'pass'},{t:'SPF: pass',s:'pass'},{t:'DKIM: valid signature',s:'pass'},{t:'HSTS: enabled',s:'pass'},{t:'SSL cert: valid',s:'pass'},{t:'No phishing reports',s:'pass'}];const shown=phDetectOn?checks:[{t:'Enable detection to run checks',s:'warn'}];el.innerHTML=shown.map(c=>{const ic=c.s==='pass'?'fa-check':c.s==='fail'?'fa-xmark':'fa-exclamation';return`<div class="phCheck ${c.s}"><i class="fas ${ic}"></i><span>${c.t}</span></div>`}).join('');vd.innerHTML=phDetectOn?(f?'<div class="phVerdict danger"><i class="fas fa-skull-crossbones"></i> PHISHING DETECTED</div>':'<div class="phVerdict safe"><i class="fas fa-check-circle"></i> SITE LEGITIMATE</div>'):''}
+switchPhSite('real');
+
+/* === DDOS === */
+let ddosFrame,ddosRunning=false,ddosActive=false;
+function initDdosCanvas(){if(ddosRunning)return;ddosRunning=true;const c=document.getElementById('ddosCanvas'),ctx=c.getContext('2d');function rz(){const b=c.parentElement;c.width=b.clientWidth*devicePixelRatio;c.height=380*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}rz();const w=()=>c.width/devicePixelRatio,h=()=>c.height/devicePixelRatio;const bots=[];for(let i=0;i<9;i++){const ang=(i/9)*Math.PI*2-Math.PI/2;bots.push({ang,dist:140,phase:Math.random()*Math.PI*2,speed:.015+Math.random()*.01,label:'BOT-0'+(i+1)})}function draw(t){ctx.clearRect(0,0,w(),h());const cx=w()/2,cy=h()/2;if(ddosActive){const sg=ctx.createRadialGradient(cx,cy,0,cx,cy,40);sg.addColorStop(0,`rgba(255,59,92,${(.5+Math.sin(t*.003)*.3)*.4})`);sg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(cx,cy,40,0,Math.PI*2);ctx.fill()}ctx.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/6;const x=cx+22*Math.cos(a),y=cy+22*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.closePath();ctx.fillStyle='rgba(10,14,23,.95)';ctx.fill();ctx.strokeStyle=ddosActive?'rgba(255,59,92,.7)':'rgba(0,180,216,.5)';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=ddosActive?'#ff3b5c':'#00b4d8';ctx.font='600 8px "JetBrains Mono"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('SERVER',cx,cy);ctx.fillStyle=(ddosActive?'rgba(255,59,92,.5)':'rgba(0,180,216,.4)');ctx.font='500 7px "JetBrains Mono"';ctx.fillText('192.168.100.50:80',cx,cy+34);bots.forEach(b=>{const bx=cx+b.dist*Math.cos(b.ang),by=cy+b.dist*Math.sin(b.ang);ctx.beginPath();ctx.setLineDash([3,4]);ctx.moveTo(bx,by);ctx.lineTo(cx,cy);ctx.strokeStyle=ddosActive?'rgba(255,59,92,.2)':'rgba(122,139,168,.1)';ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.roundRect(bx-26,by-14,52,28,5);ctx.fillStyle='rgba(10,14,23,.92)';ctx.fill();ctx.strokeStyle=ddosActive?'rgba(255,59,92,.5)':'rgba(122,139,168,.2)';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=ddosActive?'#ff3b5c':'#7a8ba8';ctx.font='600 7px "JetBrains Mono"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.label,bx,by);if(ddosActive){const prog=((t*b.speed+b.phase)%(Math.PI*2))/(Math.PI*2);const dx=bx+(cx-bx)*prog,dy=by+(cy-by)*prog;ctx.globalAlpha=prog<.05?prog*20:prog>.85?(1-prog)*6.7:.7;ctx.beginPath();ctx.arc(dx,dy,2.5,0,Math.PI*2);ctx.fillStyle='#ff3b5c';ctx.fill();ctx.globalAlpha=1}});if(ddosActive){document.getElementById('ddosPps').textContent=Math.floor(30000+Math.sin(t*.002)*10000).toLocaleString();document.getElementById('ddosStatus').textContent='Under Attack';document.getElementById('ddosStatus').style.color='var(--red)'}ddosFrame=requestAnimationFrame(draw)}draw(0);window.addEventListener('resize',()=>{cancelAnimationFrame(ddosFrame);rz();draw(0)})}
+function toggleDdos(){if(ddosActive)return;ddosActive=true;document.getElementById('ddosStartBtn').innerHTML='<i class="fas fa-bolt"></i> Attacking...'}
+function stopDdos(){ddosActive=false;document.getElementById('ddosPps').textContent='0';document.getElementById('ddosStatus').textContent='Online';document.getElementById('ddosStatus').style.color='var(--grn)';document.getElementById('ddosStartBtn').innerHTML='<i class="fas fa-play"></i> Launch Attack'}
+function resetDdos(){stopDdos()}
+
+/* === MITM === */
+let mitmFrame,mitmInited=false;
+function initMitmCanvas(){if(mitmInited)return;mitmInited=true;const c=document.getElementById('mitmCanvas'),ctx=c.getContext('2d');function rz(){const b=c.parentElement;c.width=b.clientWidth*devicePixelRatio;c.height=320*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}rz();const w=()=>c.width/devicePixelRatio,h=()=>c.height/devicePixelRatio;let pkts=[];function draw(t){ctx.clearRect(0,0,w(),h());const cw=w(),ch=h();const vx=.15*cw,vy=.5*ch,ax=.5*cw,ay=.5*ch,gx=.85*cw,gy=.5*ch;ctx.beginPath();ctx.setLineDash([4,4]);ctx.moveTo(vx,vy);ctx.lineTo(gx,gy);ctx.strokeStyle='rgba(122,139,168,.1)';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.setLineDash([4,3]);ctx.moveTo(vx,vy);ctx.lineTo(ax,ay);ctx.strokeStyle='rgba(255,184,0,.3)';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.setLineDash([4,3]);ctx.moveTo(ax,ay);ctx.lineTo(gx,gy);ctx.strokeStyle='rgba(255,184,0,.3)';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);const sa=.1+Math.sin(t*.004)*.08;ctx.beginPath();ctx.setLineDash([3,3]);ctx.moveTo(ax,ay-30);ctx.lineTo(vx,vy-30);ctx.strokeStyle=`rgba(255,59,92,${sa})`;ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.setLineDash([3,3]);ctx.moveTo(ax,ay+30);ctx.lineTo(gx,gy+30);ctx.strokeStyle=`rgba(255,59,92,${sa})`;ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);ctx.font='500 7px "JetBrains Mono"';ctx.textAlign='center';ctx.fillStyle='rgba(255,184,0,.5)';ctx.fillText('Request →',ax*.5+vx*.5,vy-15);ctx.fillText('→ Response',ax*.5+gx*.5,gy-15);ctx.fillStyle='rgba(255,59,92,.4)';ctx.fillText('ARP Spoof',ax*.5+vx*.5,vy+28);ctx.fillText('ARP Spoof',ax*.5+gx*.5,gy+28);if(Math.random()<.03)pkts.push({fx:vx,fy:vy,tx:ax,ty:ay,p:0,s:.008,c:'#ffb800'});if(Math.random()<.025)pkts.push({fx:ax,fy:ay,tx:gx,ty:gy,p:0,s:.007,c:'#ffb800'});pkts.forEach(pk=>{pk.p+=pk.s;const x=pk.fx+(pk.tx-pk.fx)*pk.p,y=pk.fy+(pk.ty-pk.fy)*pk.p;ctx.globalAlpha=pk.p<.1?pk.p*10:pk.p>.9?(1-pk.p)*10:.8;ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fillStyle=pk.c;ctx.fill();ctx.globalAlpha=1});pkts=pkts.filter(pk=>pk.p<1);[{x:vx,y:vy,l:'Victim\n192.168.100.20',c:'#ffb800',i:'PC'},{x:ax,y:ay,l:'Attacker (MITM)\n192.168.100.10',c:'#ff3b5c',i:'ATK'},{x:gx,y:gy,l:'Gateway\n192.168.100.1',c:'#00b4d8',i:'GW'}].forEach(n=>{const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,30);g.addColorStop(0,n.c+'20');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(n.x,n.y,30,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(n.x,n.y,22,0,Math.PI*2);ctx.fillStyle='rgba(10,14,23,.92)';ctx.fill();ctx.strokeStyle=n.c;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=n.c;ctx.font='600 9px "JetBrains Mono"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.i,n.x,n.y);ctx.fillStyle='#b0b8c8';ctx.font='500 7px "JetBrains Mono"';n.l.split('\n').forEach((l,i)=>ctx.fillText(l,n.x,n.y+34+i*11))});mitmFrame=requestAnimationFrame(draw)}draw(0);window.addEventListener('resize',()=>{cancelAnimationFrame(mitmFrame);rz();draw(0)})}
+
+/* auto-init first Part C tab since it's visible on load */
+setTimeout(()=>{if(!atkInited['sniff']){atkInited['sniff']=true;initAtkCanvas('sniff')}},100);
+</script>
+</body>
+</html>
